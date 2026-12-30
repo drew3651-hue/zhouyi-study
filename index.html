@@ -5,8 +5,8 @@
 <meta name="theme-color" content="#f6f3eb">
 <meta name="description" content="64괘의 원문과 철학적 서사를 탐구하는 개인 주역 학습 아카이브">
 <title>易 · 변화의 서재</title>
-<link rel="stylesheet" href="./styles.css?v=2">
-<script defer src="./core.js"></script><script defer src="./app.js?v=2"></script>
+<link rel="stylesheet" href="./styles.css?v=3">
+<script defer src="./core.js"></script><script defer src="./qa.js?v=3"></script><script defer src="./assistant.js?v=3"></script><script defer src="./app.js?v=3"></script>
 </head>
 <body>
 <div class="shell">
@@ -23,8 +23,18 @@
 <div class="side-footer"><small>나의 독서 여정</small><div class="progress-track"><i id="sidebarProgress"></i></div><div id="sidebarStatus"></div><a href="#sources">원전과 출처 · 학습 안내</a></div>
 </aside>
 <div class="workspace">
-<header class="topbar"><div class="mobile-brand"><span class="seal">易</span><b>변화의 서재</b></div><div class="top-title" id="topTitle">나의 서재</div><div class="top-actions"><label class="search"><span>⌕</span><input id="globalSearch" type="search" placeholder="괘, 한자, 이야기 검색" aria-label="괘, 한자, 이야기 검색"></label><button id="themeToggle" class="icon-btn" aria-label="다크 모드 변경" title="다크 모드 변경">◐</button></div></header>
+<header class="topbar"><div class="mobile-brand"><span class="seal">易</span><b>변화의 서재</b></div><div class="top-title" id="topTitle">나의 서재</div><div class="top-actions"><label class="search"><span>⌕</span><input id="globalSearch" type="search" placeholder="괘, 한자, 이야기 검색" aria-label="괘, 한자, 이야기 검색"></label><button id="qaOpen" class="qa-trigger" aria-label="주역 질문하기" aria-haspopup="dialog" aria-expanded="false"><span aria-hidden="true">✧</span><span>질문하기</span></button><button id="themeToggle" class="icon-btn" aria-label="다크 모드 변경" title="다크 모드 변경">◐</button></div></header>
 <main id="app" tabindex="-1"><div class="loading">고전의 페이지를 펼치는 중…</div></main>
 <footer class="foot">周易 <span>·</span> 변화는 끝이 아니라 다시 시작하는 과정입니다.<br><a href="#sources">원문 출처 및 검증 안내</a> <span>·</span> 모든 개인 기록은 이 브라우저에 저장됩니다.</footer>
 </div></div><div id="toast" role="status" aria-live="polite"></div>
+<dialog id="qaDialog" class="qa-dialog" aria-labelledby="qaTitle">
+<div class="qa-head"><div><h2 id="qaTitle">주역 문답</h2><p>읽다가 궁금해진 순간, 바로 물어보세요.</p></div><button id="qaClose" class="icon-btn" aria-label="문답 닫기">×</button></div>
+<div class="qa-context"><label for="qaContext">학습 맥락</label><select id="qaContext" aria-label="질문할 괘"><option value="">64괘 전체</option></select><button id="qaReset" title="문답 초기화">새 대화</button></div>
+<div class="qa-modes"><span id="qaModeLabel" class="qa-mode">자료 기반 답변</span><button id="qaModelToggle" type="button">기기 내 AI 사용</button></div>
+<div id="qaModelInfo" class="qa-model-info" hidden><strong>기기 내 생성형 AI · 실험 기능</strong><p>Qwen2.5 0.5B 모델을 브라우저에서 실행합니다. 처음에는 수백 MB의 파일을 내려받고 GPU 메모리가 필요해 일부 아이패드에서는 작동하지 않을 수 있습니다. Wi‑Fi를 권장합니다. 모델은 오답을 낼 수 있으며 서재의 자료 기반 답변과 함께 표시됩니다.</p><div class="qa-model-actions"><button id="qaModelStart" type="button" class="primary">다운로드 및 실행</button><button id="qaModelCancel" type="button">취소</button></div><p id="qaModelStatus" role="status" aria-live="polite"></p></div>
+<div id="qaMessages" class="qa-messages" role="log" aria-live="polite" aria-label="질문과 답변"></div>
+<div id="qaSuggestions" class="qa-suggest" aria-label="예시 질문"></div>
+<form id="qaForm" class="qa-form"><label for="qaInput" class="qa-visually-hidden">주역 질문</label><textarea id="qaInput" rows="2" maxlength="800" placeholder="예: 산풍고는 왜 산 아래에 바람이 있나요?" required></textarea><button type="submit" id="qaSend" class="primary">보내기</button></form>
+<div class="qa-footer">자료 기반 모드는 생성형 AI가 아닙니다. 질문·대화는 이번 접속 중에만 유지되며 개인 학습 기록은 전송하지 않습니다.</div>
+</dialog>
 </body></html>
